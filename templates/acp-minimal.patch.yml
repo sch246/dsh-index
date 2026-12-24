@@ -1,0 +1,38 @@
+# 极简 ACP 配置模板（用于 $DSH_HOME/profiles/web/cordis.patch.yml）
+#
+# 前提：已通过 `file:` 安装 @zaimokuza/dsh-acp-adapter（切勿用 `link:`）。
+# 按你本机已安装并登录的 Agent CLI，保留需要的条目并删掉其余项即可。
+
+- id: dsh-acp-adapter
+  config:
+    agents:
+      antigravity:
+        name: Antigravity (agy)
+        command: agy
+        args:
+          - acp
+        env: {}
+        runtime: antigravity
+        catalogId: antigravity-acp
+        loginHint: agy acp --login
+
+      # codex:
+      #   name: Codex
+      #   command: codex-acp
+      #   args: []
+      #   env: {}
+      #   loginHint: codex login
+
+      # claude:
+      #   name: Claude Code
+      #   command: claude-agent-acp
+      #   args: []
+      #   env: {}
+      #   loginHint: claude
+
+      # opencode:
+      #   name: OpenCode
+      #   command: opencode
+      #   args:
+      #     - acp
+      #   env: {}

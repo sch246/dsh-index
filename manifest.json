@@ -1,0 +1,237 @@
+{
+  "schemaVersion": 1,
+  "core": {
+    "repo": "https://github.com/sch246/deepseek-harness.git",
+    "upstream": "https://github.com/deepseek-ai/deepseek-harness.git",
+    "baseTag": "dsh-v0.2.2-rc.5",
+    "branch": "release/0.2.2-rc.5-sch246",
+    "tag": "v0.2.2-rc.5-sch246.1",
+    "includes": [
+      "Wave 1/2 right-sidebar, file-drop, file:// and conversation:// link seams",
+      "ContextOS host seams (neon-tools-1217)",
+      "Lazy workspace session header loading",
+      "Dual-generation zero-disconnect gateway, Cordis Activation Slot, and bundled @local/dsh-kernel-console"
+    ]
+  },
+  "plugins": [
+    {
+      "id": "dsh-right-sidebar",
+      "tier": "L1",
+      "install": "link",
+      "repo": "https://github.com/sch246/dsh-right-sidebar.git",
+      "branch": "main",
+      "packages": ["packages/dsh-right-sidebar"]
+    },
+    {
+      "id": "dsh-file-viewer",
+      "tier": "L1",
+      "install": "link",
+      "repo": "https://github.com/sch246/dsh-file-viewer.git",
+      "branch": "main",
+      "packages": [
+        "packages/dsh-file-viewer",
+        "packages/dsh-file-viewer-editor",
+        "packages/dsh-file-viewer-languages",
+        "packages/dsh-html-preview",
+        "packages/dsh-markdown-preview"
+      ]
+    },
+    {
+      "id": "dsh-file-manager",
+      "tier": "L1",
+      "install": "link",
+      "repo": "https://github.com/sch246/dsh-file-manager.git",
+      "branch": "main",
+      "packages": ["packages/dsh-file-manager"]
+    },
+    {
+      "id": "dsh-file-drop",
+      "tier": "L1",
+      "install": "link",
+      "repo": "https://github.com/sch246/dsh-file-drop.git",
+      "branch": "main",
+      "packages": ["packages/dsh-file-drop"]
+    },
+    {
+      "id": "dsh-resource-links",
+      "tier": "L1",
+      "install": "link",
+      "repo": "https://github.com/sch246/dsh-resource-links.git",
+      "branch": "main",
+      "packages": ["packages/dsh-user-files"]
+    },
+    {
+      "id": "dsh-reply-model-hint",
+      "tier": "L1",
+      "install": "link",
+      "repo": "https://github.com/sch246/dsh-reply-model-hint.git",
+      "branch": "main",
+      "packages": ["packages/dsh-reply-model-hint"]
+    },
+    {
+      "id": "dsh-context-os",
+      "tier": "L1",
+      "install": "link",
+      "repo": "https://github.com/sch246/dsh-context-os.git",
+      "branch": "main",
+      "packages": [
+        "packages/dsh-context-plugin",
+        "packages/dsh-workspace-node-tree"
+      ]
+    },
+    {
+      "id": "dsh-prompt-profiles",
+      "tier": "L1",
+      "install": "link",
+      "repo": "https://github.com/sch246/dsh-prompt-profiles.git",
+      "upstream": "https://github.com/knopki/dsh-prompt-profiles.git",
+      "branch": "dsh-0.2.2-rc5",
+      "packages": ["."]
+    },
+    {
+      "id": "dsh-status-bar",
+      "tier": "L1",
+      "install": "link",
+      "repo": "https://github.com/sch246/dsh-status-bar.git",
+      "upstream": "https://github.com/Starlight-bananice/dsh-status-bar.git",
+      "branch": "dsh-0.2.2-rc5",
+      "packages": ["."]
+    },
+    {
+      "id": "dsh-meme",
+      "tier": "L1",
+      "install": "link",
+      "repo": "https://github.com/sch246/dsh-meme.git",
+      "branch": "main",
+      "packages": ["."]
+    },
+    {
+      "id": "dsh-session-accelerator",
+      "tier": "L1",
+      "install": "link",
+      "repo": "https://github.com/sch246/dsh-session-accelerator.git",
+      "branch": "main",
+      "packages": ["."]
+    },
+    {
+      "id": "dsh-acp-adapter",
+      "tier": "L2",
+      "install": "file",
+      "note": "MUST use file: (never link:) to avoid duplicate Cordis instances from devDependencies.",
+      "repo": "https://github.com/sch246/dsh-acp-adapter.git",
+      "branch": "0.2.2-rc.5.7-agy-hook",
+      "packages": ["."],
+      "template": "templates/acp-minimal.patch.yml"
+    },
+    {
+      "id": "dsh-nexus",
+      "tier": "L2",
+      "install": "link",
+      "repo": "https://github.com/sch246/dsh-nexus.git",
+      "branch": "main",
+      "packages": ["."]
+    },
+    {
+      "id": "dsh-workspace-intent-tree",
+      "tier": "L2",
+      "install": "link",
+      "repo": "https://github.com/sch246/dsh-intent-tree.git",
+      "branch": "main",
+      "packages": ["packages/dsh-workspace-intent-tree"],
+      "bundledSkill": "packages/dsh-workspace-intent-tree/skills/intent-tree",
+      "note": "Only dsh-workspace-intent-tree is recommended; sibling package dsh-guild is intentionally omitted."
+    },
+    {
+      "id": "dsh-awareness",
+      "tier": "L2",
+      "install": "link",
+      "repo": "https://github.com/sch246/dsh-awareness.git",
+      "branch": "main",
+      "packages": ["."]
+    },
+    {
+      "id": "dsh-kernel-console",
+      "tier": "L2",
+      "install": "link",
+      "repo": "https://github.com/sch246/deepseek-harness.git",
+      "branch": "release/0.2.2-rc.5-sch246",
+      "packages": ["extensions/dsh-kernel-console"]
+    },
+    {
+      "id": "dsh-images",
+      "tier": "L3",
+      "install": "npm",
+      "package": "@kadaliao/dsh-images",
+      "version": "0.12.0"
+    },
+    {
+      "id": "dsh-whale-widget",
+      "tier": "L3",
+      "install": "npm",
+      "package": "dsh-whale-widget",
+      "version": "0.4.2"
+    },
+    {
+      "id": "dsh-plugin-android-use",
+      "tier": "L3",
+      "install": "npm",
+      "package": "@huanlin/dsh-plugin-android-use",
+      "version": "^0.4.2",
+      "bundledSkill": "runtime (auto-registered via ctx.skills)"
+    },
+    {
+      "id": "dsh-gemini-search-tool",
+      "tier": "L3",
+      "install": "link",
+      "repo": "https://github.com/sch246/dsh-gemini-search-tool.git",
+      "branch": "main",
+      "packages": ["packages/dsh-gemini-search-tool"]
+    },
+    {
+      "id": "dsh-weather-tool",
+      "tier": "L3",
+      "install": "link",
+      "repo": "https://github.com/sch246/dsh-weather-tool.git",
+      "branch": "main",
+      "packages": ["packages/dsh-weather-tool"]
+    },
+    {
+      "id": "dsh-roleplay",
+      "tier": "L3",
+      "install": "link",
+      "repo": "https://github.com/sch246/dsh-roleplay.git",
+      "branch": "main",
+      "packages": ["."],
+      "pairedSkillRepo": "https://github.com/sch246/roleplay-direction-skill.git"
+    }
+  ],
+  "dshHostSkills": [
+    {
+      "name": "dsh-self-modify",
+      "path": "skills/dsh-self-modify",
+      "summary": "Safe verification and hot-update / blue-green rollout workflow when modifying DSH core or live plugins"
+    },
+    {
+      "name": "dsh-manage-plugin-changes",
+      "path": "skills/dsh-manage-plugin-changes",
+      "summary": "Lifecycle workflow for adding, upgrading, removing, rolling back, and diagnosing out-of-tree DSH plugins"
+    },
+    {
+      "name": "find-plugins",
+      "path": "skills/find-plugins",
+      "summary": "Discover and install public DSH plugins from GitHub dsh-plugin topic"
+    }
+  ],
+  "externalSkillIndexes": [
+    {
+      "name": "sch246/agent-skills",
+      "url": "https://github.com/sch246/agent-skills",
+      "summary": "Core global collaboration prompts (AGENTS.compact.md, AGENTS.md, love.md) and core agent skills"
+    },
+    {
+      "name": "mattpocock/skills",
+      "url": "https://github.com/mattpocock/skills",
+      "summary": "General engineering workflow skills (grill-me, tdd, improve-codebase-architecture, etc.)"
+    }
+  ]
+}
