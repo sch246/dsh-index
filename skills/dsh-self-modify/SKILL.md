@@ -20,20 +20,23 @@ description: Use when changing DeepSeek Harness code, an out-of-tree plugin link
 
 ## 生效阶梯（由轻到重，优先用最轻的）
 
-代码改完并通过对应验证后，按改动实际触及的层次选择生效方式（默认工具为 `kernel_update`，策略在内核控制台顶部 ⚙️ 齿轮菜单配置，默认对 Agent 开放）：
+代码改完并通过对应验证后，按改动实际触及的层次选择**最轻**的生效方式（默认工具为 `kernel_update`，策略在内核控制台顶部 ⚙️ 齿轮菜单配置，默认对 Agent 开放）：
 
-1. **纯前端静态 / Client-only 插件**（如直接读盘的 `client.js` 或已重建的客户端静态包，不涉及后端）：改完/构建后刷新浏览器页面即可生效，无需动后端。
-2. **已有插件原地热重载 / 插槽热切（日常首选，不断旧会话）**：
+1. **插件运行时配置 / 单条 profile 配置（进程内热更，不滚代）**：
+   - 改插件自身业务配置（如生图站、模型、参数）：优先走**插件自带的运行时设置接口 / 设置面板**（例如图片插件的 `POST /__dsh_images/settings`），直接写动态配置并刷新内存，秒生效且不把参数写死进 `cordis.patch.yml`。
+   - 确需修改 profile 中单条插件配置时：优先走 **Config Editor**（前端设置页或 `configEditor` 服务），它在校验后于当前进程内通过 `reconcileProfilePatches()` 原地重载该条目，无需蓝绿滚动（前提是不要先手改脏 `cordis.patch.yml`）。
+2. **纯前端静态 / Client-only 插件**（如直接读盘的 `client.js` 或已重建的客户端静态包，不涉及后端）：改完/构建后刷新浏览器页面即可生效，无需动后端。
+3. **已有插件原地热重载 / 插槽热切（日常首选，不断旧会话）**：
    - 先完成目标构建（`file:` 插件同步 `node_modules`）；
    - 调 `kernel_update(action="probe")` 主动扫盘（~40ms，不依赖文件监听）；
    - 调 `kernel_update(action="preview")` 确认影响范围与是否触及底层核心；
    - 调 `kernel_update(action="apply", planId=..., selectedChangeIds=[...])` **只生效自己改的那几个模块**（文件修订类变更绑定 `preview` 返回的 `planId` 与精确变更 ID；若文件发生二次漂移会自动拒绝，重新 `probe → preview` 即可）。受 Activation Slot 保护的服务会零重启保活下游，普通插件只原地重载自身及强下游，旧会话不断线。
    - **自重载特性**：通过 `kernel_update` 原地热重载 `dsh-kernel-console` 自身时，那一次 `apply` 工具调用会因插件重启而短暂回报 `aborted`，但重载已在进程内完成——复核 `kernel_update(action="status")` 或 `GET /api/dsh-kernel-console.session` 确认 `pendingChanges` 清零即可，不要误判失败去重试或重启服务。
    - 若策略关闭了 Agent 权限，提示用户到内核控制台顶部 ⚙️ 打开或手动点「应用变更」。
-3. **蓝绿滚动（拉起新代际进程，零断连）**：
-   - 仅在 `status`/`preview` 提示**改动触及底层核心**、**当前进程存在启动失败模块**、或**增删了 profile Bundle 插件成员（需新进程载入新依赖树）**时使用。
-   - 调 `kernel_update(action="rollout")` 由双代际网关在 `13682+` 拉起新代际承接新会话，旧代际进入排空并保留 **30 分钟宽限期**，不打断正在进行的旧回合；刷新页面即切入新代际。
-4. **整机服务重启（如 `systemctl restart <dsh-service>`，最后手段，须用户明确授权）**：
+4. **蓝绿滚动（拉起新代际进程，零断连，仅在确需新进程时使用）**：
+   - 仅在 `status`/`preview` 提示**改动触及底层核心**、**当前进程存在启动失败模块**、**跨代混合重载（`mixed-generation-reload`）**、或**结构性 profile 变更（增删 Bundle 成员、改启动编排，或已手改 `cordis.patch.yml` 致盘上与内存偏离）**时使用；**不要为了改单条插件配置就手改 `cordis.patch.yml` 再拉蓝绿滚动**。
+   - 调 `kernel_update(action="rollout")` 由双代际网关拉起新代际承接新会话，旧代际进入排空并保留 **30 分钟宽限期**，不打断正在进行的旧回合；刷新页面即切入新代际。
+5. **整机服务重启（如 `systemctl restart <dsh-service>`，最后手段，须用户明确授权）**：
    - 仅当修改了 `gateway.mjs` 自身、服务管理器 unit / drop-in / 环境变量配置、或双代际网关本身故障时才需要；它会断开全站连接。会话中已有的适用授权持续有效；若当前会话由该服务承载，先做好交接再执行。
 
 ## 验证分级：把四类动作拆开评估
@@ -47,6 +50,7 @@ description: Use when changing DeepSeek Harness code, an out-of-tree plugin link
 ## 常见误区（反方案墓碑）
 
 - **把 `systemctl restart` 当常规热更新**：旧习惯里“改完就重启服务”最省脑子，但双代际网关上线后它成了唯一会硬掐全站会话的重锤。除非改了 `gateway.mjs`、systemd 配置或环境变量，否则一律走 `kernel_update` 的 `apply` 或 `rollout`。
+- **为了改单条插件配置就手改 `cordis.patch.yml` + 蓝绿滚动**：在 `confirmBeforeApply: true` 下，手改 `cordis.patch.yml` 会被 HMR 确认模式当成启动输入（`probe` 扫不到，且盘上补丁偏离内存 Include 后 Config Editor 也会拒绝编辑），白白把一次轻量配置切换逼成整代蓝绿滚动。能走插件自带运行时设置 API 的不要写死进 `cordis.patch.yml`；确需改单条 profile 配置优先走 Config Editor 原地 `reconcileProfilePatches()` 生效。
 - **不传 `planId` / `selectedChangeIds` 盲目全量 `apply`**：新内核下文件修订类变更必须绑定 `preview` 返回的 `planId` 与精确 `selectedChangeIds` 才允许提交；文件发生二次漂移时旧计划会自动拒绝，重新 `probe → preview` 即可，绝不夹带同仓或其它会话改到一半的代码。
 - **以为“有蓝绿滚动就不用隔离验证了”**：蓝绿滚动确实不会立刻打死旧代际，但它读取的是整份 live 部署，仍会把坏的 `package.json`/Bundle 写进 live profile，留下半安装脏态。凡动到 profile 成员或引擎启动链，先隔离冷启、后落盘滚动。
 - **把“确认模式挡住了自动重组”当成“随便改 live 文件零风险”**：在 `hmr.confirmBeforeApply: true` 下，改 `cordis.patch.yml` / `package.json` 只记录通知，不再自动重组；**但仍有两个边界**：(1) 旧代际或开发模式（`confirmBeforeApply: false`）下仍可能即时重组；(2) 内容摘要只覆盖已发现并纳入计划的文件，尚未首次执行的延迟动态 `import()` 与直接读盘的静态产物仍可能看到 live 路径上的新内容。因此动 live profile 或 linked 产物前仍需确保依赖一致并保留备份。
