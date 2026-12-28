@@ -22,20 +22,25 @@ const require = createRequire(import.meta.url)
 function loadPlaywright() {
   const candidates = []
   if (process.env.DSH_PLAYWRIGHT !== undefined) candidates.push(process.env.DSH_PLAYWRIGHT)
-  const harnessModules = process.env.DSH_HARNESS_MODULES ?? '/root/deepseek-harness/node_modules'
-  const store = join(harnessModules, '.pnpm')
-  if (existsSync(store)) {
-    for (const entry of readdirSync(store).filter(name => name.startsWith('playwright@'))) {
-      candidates.push(join(store, entry, 'node_modules', 'playwright'))
+  const moduleRoots = [
+    process.env.DSH_HARNESS_MODULES,
+    join(process.cwd(), 'node_modules'),
+  ].filter(Boolean)
+  for (const harnessModules of moduleRoots) {
+    const store = join(harnessModules, '.pnpm')
+    if (existsSync(store)) {
+      for (const entry of readdirSync(store).filter(name => name.startsWith('playwright@'))) {
+        candidates.push(join(store, entry, 'node_modules', 'playwright'))
+      }
     }
+    candidates.push(join(harnessModules, 'playwright'))
   }
-  candidates.push(join(harnessModules, 'playwright'))
-  candidates.push('/usr/local/lib/hermes-agent/node_modules/playwright-core')
+  candidates.push('playwright', 'playwright-core')
   for (const candidate of candidates) {
     // A missing candidate is expected while probing; the next one is tried.
     try { return require(candidate) } catch { /* keep looking */ }
   }
-  throw new Error('verify-web: playwright not found; set DSH_PLAYWRIGHT to a playwright package path')
+  throw new Error('verify-web: playwright not found; set DSH_PLAYWRIGHT or DSH_HARNESS_MODULES')
 }
 
 const argv = process.argv.slice(2)

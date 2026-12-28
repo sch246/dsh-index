@@ -34,7 +34,7 @@ DeepSeek Harness（DSH）增强集成版与插件生态索引仓，和通用大�
 | **回复模型提示** | [sch246/dsh-reply-model-hint](https://github.com/sch246/dsh-reply-model-hint) | `main` | `link:` | 在消息上标注实际回复模型 |
 | **ContextOS & 节点树** | [sch246/dsh-context-os](https://github.com/sch246/dsh-context-os) | `main` | `link:` | 可编辑/可分组压缩/可分叉的上下文操作系统（含 `dsh-context-plugin` 与 `dsh-workspace-node-tree`） |
 | **Prompt Profiles** | [sch246/dsh-prompt-profiles](https://github.com/sch246/dsh-prompt-profiles)（fork） | `dsh-0.2.2-rc5` | `link:` | 可组合的系统提示词片段（放 `love.md` 等特别顺手） |
-| **状态栏增强** | [sch246/dsh-status-bar](https://github.com/sch246/dsh-status-bar)（fork） | `dsh-0.2.2-rc5` | `link:` | 可定制底栏（17 个信息段、TPS、费用估算） |
+| **状态栏增强** | [sch246/dsh-status-bar-plus](https://github.com/sch246/dsh-status-bar-plus) | `main` | `link:` | 自研全能底栏：原生会话统计 + ACP 缓存命中/模型识别 + 双进度条燃速节拍栏（替代旧 `dsh-status-bar` fork） |
 | **表情包斗图** | [sch246/dsh-meme](https://github.com/sch246/dsh-meme)（fork） | `main` | `link:` | 表情包搜索、主动斗图与贴纸建库 |
 | **会话加速** | [sch246/dsh-session-accelerator](https://github.com/sch246/dsh-session-accelerator) | `main` | `link:` | 会话持久层缓存与工作区启动加速 |
 
@@ -44,6 +44,7 @@ DeepSeek Harness（DSH）增强集成版与插件生态索引仓，和通用大�
 |---|---|---|---|---|
 | **ACP 适配器** | [sch246/dsh-acp-adapter](https://github.com/sch246/dsh-acp-adapter)（fork） | `0.2.2-rc.5.7-agy-hook` | **`file:`（严禁 `link:`）** | 接入 Antigravity / Codex / Claude / OpenCode，见 [`templates/acp-minimal.patch.yml`](templates/acp-minimal.patch.yml) |
 | **网状多 Agent 编排** | [sch246/dsh-nexus](https://github.com/sch246/dsh-nexus)（fork） | `main` | `link:` | DeepSeek / Codex / Antigravity / Claude 平级网状协同 |
+| **跨工作区会话总线** | [sch246/dsh-session-bus](https://github.com/sch246/dsh-session-bus) | `main` | `link:` | 零依赖跨工作区消息队列、会话摘要/归档/回收站与工作区管理 |
 | **工作区意图树** | [sch246/dsh-intent-tree](https://github.com/sch246/dsh-intent-tree) | `main` | `link:` (`packages/dsh-workspace-intent-tree`) | **插件仓库内置** `skills/intent-tree/SKILL.md`（同仓 `dsh-guild` 默认不推荐启用） |
 | **后台觉照** | [sch246/dsh-awareness](https://github.com/sch246/dsh-awareness) | `main` | `link:` | 后台元认知观察与偏航提醒 |
 | **内核热更新控制台** | 已内置于核心 Fork | `extensions/dsh-kernel-console` | `link:` | 提供 `kernel_update` 工具与拓扑热更新面板 |
@@ -89,14 +90,22 @@ DeepSeek Harness（DSH）增强集成版与插件生态索引仓，和通用大�
 
 ## 四、极简上手流程
 
+### 0. 最省事姿势：直接让手头的 Agent 照着装
+
+如果你本机已有任意编程 Agent（Claude Code / Codex / Cursor / 官方 DSH 等），可以直接把本仓与 `sch246/agent-skills` 链接丢给它：
+
+> 请读取 `https://github.com/sch246/dsh-index` 的 `README.md` 和 `manifest.json`，帮我拉取并构建核心 Fork，默认安装 **L1 档位插件**（暂不装 L2/L3），再按 `https://github.com/sch246/agent-skills` 配置 `AGENTS.compact.md` 与基础 Skill。
+
 ### 1. 拉取并构建核心 Fork
 
 ```bash
-git clone --branch v0.2.2-rc.5-sch246.1 https://github.com/sch246/deepseek-harness.git
+git clone --branch release/0.2.2-rc.5-sch246 https://github.com/sch246/deepseek-harness.git
 cd deepseek-harness
 pnpm install
 pnpm build
 ```
+
+> 如需锁定首个发布快照，也可改用 `--branch v0.2.2-rc.5-sch246.1`；`release/0.2.2-rc.5-sch246` 分支额外包含双代际网关 drain/cutover 加固与 HMR 重试修复。
 
 ### 2. 初始化 Web Profile 并按需装插件
 

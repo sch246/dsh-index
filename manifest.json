@@ -10,7 +10,7 @@
       "Wave 1/2 right-sidebar, file-drop, file:// and conversation:// link seams",
       "ContextOS host seams (neon-tools-1217)",
       "Lazy workspace session header loading",
-      "Dual-generation zero-disconnect gateway, Cordis Activation Slot, and bundled @local/dsh-kernel-console"
+      "Dual-generation zero-disconnect gateway (with drain/cutover hardening), Cordis Activation Slot, and bundled @local/dsh-kernel-console"
     ]
   },
   "plugins": [
@@ -89,13 +89,13 @@
       "packages": ["."]
     },
     {
-      "id": "dsh-status-bar",
+      "id": "dsh-status-bar-plus",
       "tier": "L1",
       "install": "link",
-      "repo": "https://github.com/sch246/dsh-status-bar.git",
-      "upstream": "https://github.com/Starlight-bananice/dsh-status-bar.git",
-      "branch": "dsh-0.2.2-rc5",
-      "packages": ["."]
+      "repo": "https://github.com/sch246/dsh-status-bar-plus.git",
+      "branch": "main",
+      "packages": ["."],
+      "note": "Replaces the older sch246/dsh-status-bar fork with native + exact ACP transcript stats and dual burn-rate bars."
     },
     {
       "id": "dsh-meme",
@@ -130,6 +130,15 @@
       "repo": "https://github.com/sch246/dsh-nexus.git",
       "branch": "main",
       "packages": ["."]
+    },
+    {
+      "id": "dsh-session-bus",
+      "tier": "L2",
+      "install": "link",
+      "repo": "https://github.com/sch246/dsh-session-bus.git",
+      "branch": "main",
+      "packages": ["."],
+      "note": "Zero-dependency cross-workspace session messaging bus and session/workspace lifecycle tools."
     },
     {
       "id": "dsh-workspace-intent-tree",
