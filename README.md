@@ -88,31 +88,60 @@ DeepSeek Harness（DSH）增强集成版与插件生态索引仓，和通用大�
 
 ---
 
-## 四、极简上手流程
+## 四、通用整合包架构与极简上手（运行态 + 开发态一体）
 
-### 0. 最省事姿势：直接让手头的 Agent 照着装
+本仓自带极薄、零外部依赖的 Node ESM 三脚本，把 **运行态（给朋友一键开箱）** 与 **开发态（本机魔改引擎或插件）** 统一在同一套目录契约下：
 
-如果你本机已有任意编程 Agent（Claude Code / Codex / Cursor / 官方 DSH 等），可以直接把本仓与 `sch246/agent-skills` 链接丢给它：
-
-> 请读取 `https://github.com/sch246/dsh-index` 的 `README.md` 和 `manifest.json`，帮我拉取并构建核心 Fork，默认安装 **L1 档位插件**（暂不装 L2/L3），再按 `https://github.com/sch246/agent-skills` 配置 `AGENTS.compact.md` 与基础 Skill。
-
-### 1. 拉取并构建核心 Fork
-
-```bash
-git clone --branch release/0.2.2-rc.5-sch246 https://github.com/sch246/deepseek-harness.git
-cd deepseek-harness
-pnpm install
-pnpm build
+```text
+<pack-root>/                       # 任意目录，如 ~/dsh-pack
+├── dsh-index/                     # 本仓（manifest.json + scripts/ + templates/ + skills/）
+├── pack.local.json                # 【可选，不提交】开发态覆盖声明：把指定引擎/插件切到外部源码仓
+├── engines/                       # 引擎池（主仓 engines/main + 开发 worktree）
+├── plugins/                       # 受管插件池（直接 plugins/<id>/ 干净 git 仓，无多余版本嵌套）
+└── instances/
+    ├── current -> main            # 当前默认实例
+    ├── main/                      # 主运行实例（engine 软链 + 独立 home/ 作为 DSH_HOME）
+    └── dev/                       # 可选开发沙箱（独立 home，随时重建/验证，不污染主实例）
 ```
 
-> 如需锁定首个发布快照，也可改用 `--branch v0.2.2-rc.5-sch246.1`；`release/0.2.2-rc.5-sch246` 分支额外包含双代际网关 drain/cutover 加固与 HMR 重试修复。
+### 方式 0：直接让手头的 Agent 照着装
 
-### 2. 初始化 Web Profile 并按需装插件
+如果你本机已有任意编程 Agent（Claude Code / Codex / Cursor / 官方 DSH 等），直接把两个链接丢给它：
 
-按上面的 L1 / L2 / L3 清单 clone 需要的插件（带 TypeScript 构建步骤的先在该插件目录执行 `pnpm install && pnpm build`），然后通过 `dsh plugin --profile web add ...` 挂载即可：
+> 请读取 `https://github.com/sch246/dsh-index` 的 `README.md` 和 `manifest.json`，用 `scripts/install-pack.mjs` 为我装配一套 **L1 档位** 的 DSH 实例，再按 `https://github.com/sch246/agent-skills` 配置 `AGENTS.compact.md` 与基础 Skill。
+
+### 方式 1：一条命令装配并启动（推荐）
 
 ```bash
-# 例：挂载 ContextOS、表情包、ACP（注意 ACP 必须用 file:）
+mkdir -p ~/dsh-pack && cd ~/dsh-pack
+git clone https://github.com/sch246/dsh-index.git
+
+# 1) 装配主实例（默认 L1 推荐工作台；想装 L1+L2 改用 --tier L2，加 --dry-run 可先预览）
+node dsh-index/scripts/install-pack.mjs --instance main --tier L1 --set-current --sync-skills
+
+# 2) 启动实例（直跑模式；想启用双代际零断线网关加 --gateway）
+node dsh-index/scripts/run-instance.mjs --instance main --port 3082
+```
+
+- **三脚本分工**：
+  - [`scripts/install-pack.mjs`](scripts/install-pack.mjs) — 读 `manifest.json` + 可选 `pack.local.json`，拉取/构建引擎与选定档位插件，自动区分 `link:`/`file:`/`npm` 挂进指定实例。
+  - [`scripts/sync-file-plugins.mjs`](scripts/sync-file-plugins.mjs) — 自动比对 `file:` 插件构建产物 inode，变更时刷新 profile `node_modules` 硬链（`run-instance.mjs` 启动前会自动调用）。
+  - [`scripts/run-instance.mjs`](scripts/run-instance.mjs) — 统一启动任意实例（直跑 `dsh web` 或 `--gateway` 双代际网关，不绑死 systemd/Nginx）。
+- **无缝切入开发态（不搬家、不脏主实例）**：
+  - 参考 [`templates/pack.local.example.json`](templates/pack.local.example.json) 在 `<pack-root>/pack.local.json` 声明你的本地引擎 worktree 或外部插件源码仓路径（或临时传 `--override dsh-context-os=/path/to/repo`），再一键装配隔离沙箱：
+  ```bash
+  node dsh-index/scripts/install-pack.mjs --instance dev --tier L2 --no-build --sync-skills
+  node dsh-index/scripts/run-instance.mjs --instance dev --port 3083
+  ```
+
+### 方式 2：手动分步装配（备查）
+
+```bash
+# 1) 拉取并构建核心 Fork（如需锁定首个快照可用 v0.2.2-rc.5-sch246.1）
+git clone --branch release/0.2.2-rc.5-sch246 https://github.com/sch246/deepseek-harness.git
+cd deepseek-harness && pnpm install && pnpm build
+
+# 2) 按需 clone 插件并挂载（注意 dsh-acp-adapter 必须用 file:）
 pnpm dsh plugin --profile web add link:/path/to/dsh-context-os/packages/dsh-context-plugin
 pnpm dsh plugin --profile web add link:/path/to/dsh-context-os/packages/dsh-workspace-node-tree
 pnpm dsh plugin --profile web add link:/path/to/dsh-meme
@@ -121,7 +150,7 @@ pnpm dsh plugin --profile web add file:/path/to/dsh-acp-adapter
 
 ### 3. （可选）接入 ACP 外部 Agent
 
-参考 [`templates/acp-minimal.patch.yml`](templates/acp-minimal.patch.yml)，把你本机已登录的 ACP CLI（`agy` / `codex-acp` / `claude-agent-acp` / `opencode`）贴进 `$DSH_HOME/profiles/web/cordis.patch.yml` 即可。
+参考 [`templates/acp-minimal.patch.yml`](templates/acp-minimal.patch.yml)，把你本机已登录的 ACP CLI（`agy` / `codex-acp` / `claude-agent-acp` / `opencode`）贴进 `<instance>/home/profiles/web/cordis.patch.yml` 即可。
 
 ### 4. 配上灵魂（Prompt & Skill）
 
@@ -132,7 +161,7 @@ cd agent-skills
 cp prompts/AGENTS.compact.md "${DSH_HOME:-$HOME/.dsh}/AGENTS.md"
 ./install.sh
 
-# 2) DSH 专属 Skill
+# 2) DSH 专属 Skill（若 install-pack 已加 --sync-skills 则本步可省）
 cd /path/to/dsh-index
 ./scripts/install-dsh-skills.sh
 ```

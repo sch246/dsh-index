@@ -1,0 +1,12 @@
+{
+  "$comment": "Copy to <pack-root>/pack.local.json (do NOT commit) to point the engine or specific plugins at your local dev repositories.",
+  "engine": "./engines/main",
+  "defaults": {
+    "tier": "L1",
+    "exclude": []
+  },
+  "overrides": {
+    "dsh-context-os": "/path/to/your/dev/dsh-context-os",
+    "dsh-acp-adapter": "/path/to/your/dev/dsh-acp-adapter"
+  }
+}
