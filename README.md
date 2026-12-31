@@ -2,7 +2,7 @@
 
 DeepSeek Harness（DSH）增强集成版与插件生态索引仓，和通用大脑仓 **[sch246/agent-skills](https://github.com/sch246/agent-skills)** 配套使用：
 
-- **脑子（跨宿主通用 Prompt & Skill）**：[sch246/agent-skills](https://github.com/sch246/agent-skills) —— 收录日常实战精简版 `AGENTS.compact.md`、完整版 `AGENTS.md`、猫娘温度片段 `love.md` 与四大核心 Skill（`rising-sea` / `catnest` / `ui-craft` / `write-a-skill`）。
+- **脑子（跨宿主通用 Prompt & Skill）**：[sch246/agent-skills](https://github.com/sch246/agent-skills) —— 收录日常实战精简版 `AGENTS.compact.md`、完整版 `AGENTS.md`、猫娘温度片段 `love.md`、真实对话原矿与五大核心 Skill（`rising-sea` / `catnest` / `ui-craft` / `write-a-skill` / `agent-era-common-sense`）。
 - **身体（DSH 核心 Fork + 插件分层 + 模板 + DSH 专属 Skill）**：本仓 `sch246/dsh-index`。
 - **推荐外部通用工程 Skill**：[mattpocock/skills](https://github.com/mattpocock/skills)（`grill-me`、`tdd`、`improve-codebase-architecture` 等）。
 
@@ -44,7 +44,7 @@ DeepSeek Harness（DSH）增强集成版与插件生态索引仓，和通用大�
 |---|---|---|---|---|
 | **ACP 适配器** | [sch246/dsh-acp-adapter](https://github.com/sch246/dsh-acp-adapter)（fork） | `0.2.2-rc.5.7-agy-hook` | **`file:`（严禁 `link:`）** | 接入 Antigravity / Codex / Claude / OpenCode，见 [`templates/acp-minimal.patch.yml`](templates/acp-minimal.patch.yml) |
 | **网状多 Agent 编排** | [sch246/dsh-nexus](https://github.com/sch246/dsh-nexus)（fork） | `main` | `link:` | DeepSeek / Codex / Antigravity / Claude 平级网状协同 |
-| **跨工作区会话总线** | [sch246/dsh-session-bus](https://github.com/sch246/dsh-session-bus) | `main` | `link:` | 零依赖跨工作区消息队列、会话摘要/归档/回收站与工作区管理 |
+| **跨工作区会话总线** | [sch246/dsh-session-bus](https://github.com/sch246/dsh-session-bus) | `main` | `link:` | 零依赖跨工作区消息总线（`queue`/`steer`/`inject`）、绑定子代理控制、多设备外部信箱（如 Skyboard）与会话/工作区生命周期管理 |
 | **工作区意图树** | [sch246/dsh-intent-tree](https://github.com/sch246/dsh-intent-tree) | `main` | `link:` (`packages/dsh-workspace-intent-tree`) | **插件仓库内置** `skills/intent-tree/SKILL.md`（同仓 `dsh-guild` 默认不推荐启用） |
 | **后台觉照** | [sch246/dsh-awareness](https://github.com/sch246/dsh-awareness) | `main` | `link:` | 后台元认知观察与偏航提醒 |
 | **内核热更新控制台** | 已内置于核心 Fork | `extensions/dsh-kernel-console` | `link:` | 提供 `kernel_update` 工具与拓扑热更新面板 |
@@ -63,6 +63,12 @@ DeepSeek Harness（DSH）增强集成版与插件生态索引仓，和通用大�
 | **和风天气** | [sch246/dsh-weather-tool](https://github.com/sch246/dsh-weather-tool) | `link:` | 天气查询工具 |
 | **跑团 / 演员预设** | [sch246/dsh-roleplay](https://github.com/sch246/dsh-roleplay) | `link:` | 交互式跑团与零框架 `actor` 预设（搭配 [sch246/roleplay-direction-skill](https://github.com/sch246/roleplay-direction-skill)） |
 
+### 配套桌面伴侣（Companion，独立运行，非 DSH 宿主插件）
+
+| 项目 | 仓库 | 平台 / 运行时 | 联动方式 | 作用 |
+|---|---|---|---|---|
+| **Skyboard** | [sch246/skyboard](https://github.com/sch246/skyboard) | Windows 10/11（Python 3.11+） | 可选直连 `dsh-session-bus` / `dsh-workspace-intent-tree` | 轻量键盘优先桌面视觉伴侣：截图隐身双向画笔、双流视觉/OCR 感知、内嵌脚本与自愈重启；连入 `dsh-session-bus` 后支持多设备信箱（`active:skyboard` / `group:skyboard`）与 DSH 多会话异步协同 |
+
 ---
 
 ## 三、Skill 归属约定与安装
@@ -75,7 +81,7 @@ DeepSeek Harness（DSH）增强集成版与插件生态索引仓，和通用大�
    - [`skills/dsh-manage-plugin-changes`](skills/dsh-manage-plugin-changes/SKILL.md) — 外置插件增删、升级、回滚与 `file:`/`link:` 诊断规程
    - [`skills/find-plugins`](skills/find-plugins/SKILL.md) — 从 GitHub `dsh-plugin` 主题发现并安装社区插件
 3. **跨宿主通用的 Prompt 与 Skill**：
-   - 协作底线 + `love.md` + 核心 4 Skill → [sch246/agent-skills](https://github.com/sch246/agent-skills)
+   - 协作底线 + `love.md` + 核心 5 Skill → [sch246/agent-skills](https://github.com/sch246/agent-skills)
    - 通用工程工作流 Skill → [mattpocock/skills](https://github.com/mattpocock/skills)
 
 一键链接本仓 DSH 专属 Skill（可选传入本地插件目录自动链接 `intent-tree`）：

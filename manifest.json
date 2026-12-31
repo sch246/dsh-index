@@ -138,7 +138,7 @@
       "repo": "https://github.com/sch246/dsh-session-bus.git",
       "branch": "main",
       "packages": ["."],
-      "note": "Zero-dependency cross-workspace session messaging bus and session/workspace lifecycle tools."
+      "note": "Zero-dependency cross-workspace session messaging bus (queue/steer/inject), bound subagent control, multi-device external peer mailboxes (e.g. Skyboard), and session/workspace lifecycle tools."
     },
     {
       "id": "dsh-workspace-intent-tree",
@@ -214,6 +214,18 @@
       "pairedSkillRepo": "https://github.com/sch246/roleplay-direction-skill.git"
     }
   ],
+  "companions": [
+    {
+      "id": "skyboard",
+      "name": "Skyboard",
+      "platform": "windows",
+      "runtime": "python>=3.11",
+      "repo": "https://github.com/sch246/skyboard.git",
+      "branch": "main",
+      "bridges": ["dsh-session-bus", "dsh-workspace-intent-tree"],
+      "summary": "Lightweight keyboard-first Windows desktop visual copilot with capture-cloaked bidirectional ink canvas, dual-stream AV/OCR perception, self-reboot supervisor, and optional DSH session-bus multi-device mailbox bridge."
+    }
+  ],
   "dshHostSkills": [
     {
       "name": "dsh-self-modify",
@@ -235,7 +247,7 @@
     {
       "name": "sch246/agent-skills",
       "url": "https://github.com/sch246/agent-skills",
-      "summary": "Core global collaboration prompts (AGENTS.compact.md, AGENTS.md, love.md) and core agent skills"
+      "summary": "Core global collaboration prompts (AGENTS.compact.md, AGENTS.md, love.md), primary dialogues, and core agent skills (rising-sea, catnest, ui-craft, write-a-skill, agent-era-common-sense)"
     },
     {
       "name": "mattpocock/skills",
