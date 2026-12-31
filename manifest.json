@@ -5,12 +5,12 @@
     "upstream": "https://github.com/deepseek-ai/deepseek-harness.git",
     "baseTag": "dsh-v0.2.2-rc.5",
     "branch": "release/0.2.2-rc.5-sch246",
-    "tag": "v0.2.2-rc.5-sch246.1",
+    "tag": "v0.2.2-rc.5-sch246.2",
     "includes": [
       "Wave 1/2 right-sidebar, file-drop, file:// and conversation:// link seams",
       "ContextOS host seams (neon-tools-1217)",
       "Lazy workspace session header loading",
-      "Dual-generation zero-disconnect gateway (with drain/cutover hardening), Cordis Activation Slot, and bundled @local/dsh-kernel-console"
+      "Dual-generation zero-disconnect gateway (Erlang two-gen draining & cross-gen handoff), Cordis Activation Slot + GenerationSlot micro-gen HMR (confirmBeforeApply lifecycle), bundled @local/dsh-kernel-console (kernel_update + kernel_eval), and file-upload / tool-fs improvements"
     ]
   },
   "plugins": [

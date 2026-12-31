@@ -14,7 +14,7 @@ DeepSeek Harness（DSH）增强集成版与插件生态索引仓，和通用大�
 
 | 项目 | 仓库 | 推荐分支 / Tag | 说明 |
 |---|---|---|---|
-| **DSH Core Fork** | [sch246/deepseek-harness](https://github.com/sch246/deepseek-harness) | `release/0.2.2-rc.5-sch246` / `v0.2.2-rc.5-sch246.1` | 基于官方 `dsh-v0.2.2-rc.5`，内置全部宿主接缝与双代热更新 |
+| **DSH Core Fork** | [sch246/deepseek-harness](https://github.com/sch246/deepseek-harness) | `release/0.2.2-rc.5-sch246` / `v0.2.2-rc.5-sch246.2` | 基于官方 `dsh-v0.2.2-rc.5`，内置全部宿主接缝、蓝绿双代热更新与 `kernel_eval` |
 
 ---
 
@@ -47,7 +47,7 @@ DeepSeek Harness（DSH）增强集成版与插件生态索引仓，和通用大�
 | **跨工作区会话总线** | [sch246/dsh-session-bus](https://github.com/sch246/dsh-session-bus) | `main` | `link:` | 零依赖跨工作区消息总线（`queue`/`steer`/`inject`）、绑定子代理控制、多设备外部信箱（如 Skyboard）与会话/工作区生命周期管理 |
 | **工作区意图树** | [sch246/dsh-intent-tree](https://github.com/sch246/dsh-intent-tree) | `main` | `link:` (`packages/dsh-workspace-intent-tree`) | **插件仓库内置** `skills/intent-tree/SKILL.md`（同仓 `dsh-guild` 默认不推荐启用） |
 | **后台觉照** | [sch246/dsh-awareness](https://github.com/sch246/dsh-awareness) | `main` | `link:` | 后台元认知观察与偏航提醒 |
-| **内核热更新控制台** | 已内置于核心 Fork | `extensions/dsh-kernel-console` | `link:` | 提供 `kernel_update` 工具与拓扑热更新面板 |
+| **内核热更新控制台** | 已内置于核心 Fork | `extensions/dsh-kernel-console` | `link:` | 提供 `kernel_update` / `kernel_eval` 工具与拓扑热更新面板 |
 
 > **为什么 `dsh-acp-adapter` 必须用 `file:` 安装？**
 > 该仓 `node_modules` 含有 `@deepseek-ai/*` 开发依赖；若用 `link:` 软链会导致双 Cordis 实例冲突。使用 `file:` 只会按 `package.json#files` 白名单硬链构建产物。
@@ -143,7 +143,7 @@ node dsh-index/scripts/run-instance.mjs --instance main --port 3082
 ### 方式 2：手动分步装配（备查）
 
 ```bash
-# 1) 拉取并构建核心 Fork（如需锁定首个快照可用 v0.2.2-rc.5-sch246.1）
+# 1) 拉取并构建核心 Fork（如需锁定快照可用 v0.2.2-rc.5-sch246.2）
 git clone --branch release/0.2.2-rc.5-sch246 https://github.com/sch246/deepseek-harness.git
 cd deepseek-harness && pnpm install && pnpm build
 
