@@ -14,7 +14,7 @@ DeepSeek Harness（DSH）增强集成版与插件生态索引仓，和通用大�
 
 | 项目 | 仓库 | 推荐分支 / Tag | 说明 |
 |---|---|---|---|
-| **DSH Core Fork** | [sch246/deepseek-harness](https://github.com/sch246/deepseek-harness) | `release/0.2.2-rc.5-sch246` / `v0.2.2-rc.5-sch246.2` | 基于官方 `dsh-v0.2.2-rc.5`，内置全部宿主接缝、蓝绿双代热更新与 `kernel_eval` |
+| **DSH Core Fork** | [sch246/deepseek-harness](https://github.com/sch246/deepseek-harness) | `release/0.2.2-rc.5-sch246` / `v0.2.2-rc.5-sch246.3` | 基于官方 `dsh-v0.2.2-rc.5`，内置全部宿主接缝、蓝绿双代热更新、共享主目录定时防重与 `kernel_eval` |
 
 ---
 
@@ -143,7 +143,7 @@ node dsh-index/scripts/run-instance.mjs --instance main --port 3082
 ### 方式 2：手动分步装配（备查）
 
 ```bash
-# 1) 拉取并构建核心 Fork（如需锁定快照可用 v0.2.2-rc.5-sch246.2）
+# 1) 拉取并构建核心 Fork（如需锁定快照可用 v0.2.2-rc.5-sch246.3）
 git clone --branch release/0.2.2-rc.5-sch246 https://github.com/sch246/deepseek-harness.git
 cd deepseek-harness && pnpm install && pnpm build
 
