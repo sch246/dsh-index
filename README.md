@@ -43,7 +43,6 @@ DeepSeek Harness（DSH）增强集成版与插件生态索引仓，和通用大�
 | 插件 | 来源 | 分支 / 版本 | 安装方式 | 配套 Skill / 备注 |
 |---|---|---|---|---|
 | **ACP 适配器** | [sch246/dsh-acp-adapter](https://github.com/sch246/dsh-acp-adapter)（fork） | `0.2.2-rc.5.7-agy-hook` | **`file:`（严禁 `link:`）** | 接入 Antigravity / Codex / Claude / OpenCode，见 [`templates/acp-minimal.patch.yml`](templates/acp-minimal.patch.yml) |
-| **网状多 Agent 编排** | [sch246/dsh-nexus](https://github.com/sch246/dsh-nexus)（fork） | `main` | `link:` | DeepSeek / Codex / Antigravity / Claude 平级网状协同 |
 | **跨工作区会话总线** | [sch246/dsh-session-bus](https://github.com/sch246/dsh-session-bus) | `main` | `link:` | 零依赖跨工作区消息总线（`queue`/`steer`/`inject`）、绑定子代理控制、多设备外部信箱（如 Skyboard）与会话/工作区生命周期管理 |
 | **工作区意图树** | [sch246/dsh-intent-tree](https://github.com/sch246/dsh-intent-tree) | `main` | `link:` (`packages/dsh-workspace-intent-tree`) | **插件仓库内置** `skills/intent-tree/SKILL.md`（同仓 `dsh-guild` 默认不推荐启用） |
 | **后台觉照** | [sch246/dsh-awareness](https://github.com/sch246/dsh-awareness) | `main` | `link:` | 后台元认知观察与偏航提醒 |

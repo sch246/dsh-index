@@ -12,7 +12,7 @@ description: Use when changing DeepSeek Harness code, an out-of-tree plugin link
 - **多实例目录**：建议按 `<dsh-root>/engines/<ver>` 存放引擎源码、`<dsh-root>/plugins/<name>/<ver>` 存放外置插件、`<dsh-root>/instances/<inst>/{engine,home}` 存放独立实例与 `DSH_HOME`。
 - **生产通道（live 双代际零断线网关）**：由 `extensions/gateway/gateway.mjs` 守在对外网关端口（按需经反向代理暴露至 `$DSH_PUBLIC_URL`），内部代际进程动态监听临时 loopback 端口，并运行实时 **Activation Slot + 主动扫盘 HMR + 内核控制台（`@local/dsh-kernel-console`）**。
 - **外置插件挂载差异（`link:` vs `file:`）**：
-  - `link:` 插件（如 `dsh-nexus`、`@local/dsh-kernel-console` 等）直接指向源码仓产物，`pnpm build` 后 `kernel_update(action="probe")` 立刻可见，可原地热生效。
+  - `link:` 插件（如 `dsh-context-os`、`@local/dsh-kernel-console` 等）直接指向源码仓产物，`pnpm build` 后 `kernel_update(action="probe")` 立刻可见，可原地热生效。
   - `file:` 插件（如 `dsh-acp-adapter`；**切勿改为 `link:`**，避免带入其 dev `node_modules` 里的 `@deepseek-ai/*` 引发双 Cordis 实例冲突）在 `pnpm build` 后需先刷新 profile `pnpm install`（或同步 `file:` 硬链脚本）把新构建同步进 `node_modules`，再探测/生效。
 - **隔离测试通道**：高风险/破坏性改动优先在独立测试实例或临时 `DSH_HOME`（`--port 0`）上冷启验证，不直接触碰线上实例。
 

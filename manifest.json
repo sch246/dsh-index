@@ -124,14 +124,6 @@
       "template": "templates/acp-minimal.patch.yml"
     },
     {
-      "id": "dsh-nexus",
-      "tier": "L2",
-      "install": "link",
-      "repo": "https://github.com/sch246/dsh-nexus.git",
-      "branch": "main",
-      "packages": ["."]
-    },
-    {
       "id": "dsh-session-bus",
       "tier": "L2",
       "install": "link",
